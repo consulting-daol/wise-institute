@@ -133,7 +133,7 @@ export async function getMediaItems(): Promise<MediaItem[]> {
               if (isVideo) {
                 return fileUrl.startsWith('//') ? `https:${fileUrl}` : fileUrl;
               }
-              return `https:${fileUrl}${fileUrl.includes('?') ? '&' : '?'}fm=webp&q=100`;
+              return `https:${fileUrl}${fileUrl.includes('?') ? '&' : '?'}fm=webp&q=80&w=1600`;
             }
           }
         }
@@ -145,7 +145,7 @@ export async function getMediaItems(): Promise<MediaItem[]> {
             if (isVideo) {
               return fileUrl.startsWith('//') ? `https:${fileUrl}` : fileUrl;
             }
-            return `https:${fileUrl}${fileUrl.includes('?') ? '&' : '?'}fm=webp&q=100`;
+            return `https:${fileUrl}${fileUrl.includes('?') ? '&' : '?'}fm=webp&q=80&w=1600`;
           }
         }
         return null;

@@ -1,89 +1,43 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 import { getNewsItems } from '@/lib/news';
-import { getPrograms } from '@/lib/programs';
+import { absoluteUrl, parseDate } from '@/lib/seo';
+
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://wiseinstitute.com';
+  const now = new Date();
+  // lastmod must never be in the future.
+  const notFuture = (d: Date | undefined) => (d && d.getTime() <= now.getTime() ? d : now);
 
-  let programsLastModified: Date = new Date();
-  try {
-    const programs = await getPrograms();
-    // Use the latest program startDate as the best-effort lastModified for schedule-related pages.
-    const latest = programs
-      .map((p) => new Date(p.startDate))
-      .filter((d) => !Number.isNaN(d.getTime()))
-      .sort((a, b) => b.getTime() - a.getTime())[0];
-    if (latest) programsLastModified = latest;
-  } catch (error) {
-    console.error('Error fetching programs for sitemap:', error);
-  }
-
-  // Static routes
-  const staticRoutes = [
-    {
-      url: `${baseUrl}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/programs`,
-      lastModified: programsLastModified,
-      changeFrequency: 'monthly' as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/schedule`,
-      lastModified: programsLastModified,
-      changeFrequency: 'monthly' as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: programsLastModified,
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/gallery`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/directors`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/news`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-  ];
-
-  // Dynamic news routes
   let newsRoutes: MetadataRoute.Sitemap = [];
+  let latestNews: Date | undefined;
   try {
     const newsItems = await getNewsItems();
-    newsRoutes = newsItems.map((item) => ({
-      url: `${baseUrl}/news/${item.id}`,
-      lastModified: item.date ? new Date(item.date) : new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    }));
+    newsRoutes = newsItems.map((item) => {
+      const lastModified = notFuture(parseDate(item.date) ?? parseDate(item.createdAt));
+      if (!latestNews || lastModified > latestNews) latestNews = lastModified;
+      return {
+        url: absoluteUrl(`/news/${item.id}`),
+        lastModified,
+        changeFrequency: 'yearly' as const,
+        priority: 0.6,
+      };
+    });
   } catch (error) {
     console.error('Error fetching news items for sitemap:', error);
-    // Continue without news routes if fetch fails
   }
+
+  // Only canonical, indexable URLs (each page's <link rel="canonical"> matches its entry here).
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: absoluteUrl('/'), lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
+    { url: absoluteUrl('/programs'), lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: absoluteUrl('/schedule'), lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: absoluteUrl('/about'), lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: absoluteUrl('/directors'), lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: absoluteUrl('/contact'), lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
+    { url: absoluteUrl('/gallery'), lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: absoluteUrl('/news'), lastModified: latestNews ?? now, changeFrequency: 'weekly', priority: 0.7 },
+  ];
 
   return [...staticRoutes, ...newsRoutes];
 }

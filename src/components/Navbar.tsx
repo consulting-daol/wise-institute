@@ -34,7 +34,6 @@ const navigation = [
       { name: 'Residency Highlights', href: '/programs' },
       { name: 'Gallery', href: '/gallery' },
       { name: 'News', href: '/news' },
-      { name: 'Admin', href: '/login', adminOnly: false },
     ]
   },
   { name: 'Registration', href: '/schedule' },
@@ -87,7 +86,7 @@ export default function Navbar() {
       <div className="flex items-stretch h-16 lg:h-20 w-full">
         {/* Left Section - Logo */}
         <div className="flex items-center pl-3 sm:pl-4 lg:pl-6 flex-shrink-0 overflow-hidden">
-          <h1 className="logo flex items-center overflow-hidden">
+          <div className="logo flex items-center overflow-hidden">
             <Link href="/" className="flex items-center overflow-hidden">
               {/* Smaller logo on mobile, larger on desktop */}
               <div className="lg:hidden flex-shrink-0 max-w-[200px] sm:max-w-[200px]">
@@ -100,7 +99,7 @@ export default function Navbar() {
             <Link href="#main-content" className="sr-only">
               Skip to main content
             </Link>
-          </h1>
+          </div>
         </div>
 
         {/* Navigation Links - Center */}
@@ -357,7 +356,7 @@ export default function Navbar() {
                   { href: '/programs', label: 'Residency Highlights' },
                   { href: '/gallery', label: 'Gallery' },
                   { href: '/news', label: 'News' },
-                  { href: isAdmin ? '/admin' : '/login', label: isAdmin ? 'Admin Panel' : 'Admin', isAdmin },
+                  ...(isAdmin ? [{ href: '/admin', label: 'Admin Panel', isAdmin: true }] : []),
                 ].map((item, index) => (
                   <Link
                     key={item.label}
