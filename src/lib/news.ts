@@ -86,14 +86,14 @@ export async function getNewsItems(): Promise<NewsItem[]> {
             const file = asset.fields.file;
             const fileUrl = file?.['en-US']?.url || file?.url;
             if (fileUrl) {
-              return `https:${fileUrl}${fileUrl.includes('?') ? '&' : '?'}fm=webp&q=100`;
+              return `https:${fileUrl}${fileUrl.includes('?') ? '&' : '?'}fm=webp&q=80&w=1600`;
             }
           }
         } else if (link?.fields?.file) {
           const file = link.fields.file;
           const fileUrl = file?.['en-US']?.url || file?.url;
           if (fileUrl) {
-            return `https:${fileUrl}${fileUrl.includes('?') ? '&' : '?'}fm=webp&q=100`;
+            return `https:${fileUrl}${fileUrl.includes('?') ? '&' : '?'}fm=webp&q=80&w=1600`;
           }
         }
         return null;

@@ -7,8 +7,12 @@ import StructuredData from '@/components/StructuredData'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
 import GoogleTagManager from '@/components/GoogleTagManager'
 import type { Metadata } from 'next'
+import { SITE_URL } from '@/lib/seo'
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://wiseinstitute.com'
+const baseUrl = SITE_URL
+
+// Re-render hourly so upcoming-event structured data and news stay fresh.
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -16,7 +20,7 @@ export const metadata: Metadata = {
     default: 'WISE Institute - Western Implant and Surgical Excellence',
     template: '%s | WISE Institute',
   },
-  description: 'Comprehensive hands-on implant dentistry training for general dentists. 8-day residency programs with live surgery, mentorship from Dr. Lee and Dr. Yoon.',
+  description: 'Hands-on implant dentistry training for general dentists in Vancouver, BC. 8-day residency with live surgery and 56 CE credits, led by Dr. Lee and Dr. Yoon.',
   keywords: [
     'implant dentistry',
     'dental education',
@@ -40,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_CA',
-    url: baseUrl,
+    url: '/',
     siteName: 'WISE Institute',
     title: 'WISE Institute - Western Implant and Surgical Excellence',
     description: 'Comprehensive hands-on implant dentistry training for general dentists. 8-day residency programs with live surgery.',
@@ -73,9 +77,11 @@ export const metadata: Metadata = {
   verification: {
     google: 'UnrfjkMcg81XZwCvzpVDsZji4iSaSbUgqOx28qZqzP4',
   },
+  // Home canonical. Every other route overrides this in its own layout.
   alternates: {
-    canonical: baseUrl,
+    canonical: '/',
   },
+  category: 'education',
 }
 
 export default function RootLayout({
@@ -84,11 +90,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en-CA">
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
         <meta name="format-detection" content="telephone=no" />
         <link rel="icon" href="/favicon.png" type="image/png" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary" />
         <link rel="apple-touch-icon" href="/favicon.png" />
         <StructuredData />
       </head>
@@ -98,7 +105,7 @@ export default function RootLayout({
         <ReCaptchaProvider>
           <AOSProvider>
             <Navbar />
-            <main className="w-full overflow-visible">
+            <main id="main-content" className="w-full overflow-visible">
               {children}
             </main>
             <Footer />

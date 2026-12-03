@@ -1,19 +1,25 @@
 import type { Metadata } from 'next';
+import { breadcrumbJsonLd, jsonLdString } from '@/lib/seo';
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://wiseinstitute.com';
+const title = 'Gallery';
+const description =
+  'Photos and videos from WISE Institute implant programs, live surgery sessions, hands-on training and community moments.';
 
 export const metadata: Metadata = {
-  title: 'Gallery',
-  description: 'View photos and videos from WISE Institute programs, live surgery sessions, hands-on training, and community moments.',
+  title,
+  description,
+  alternates: { canonical: '/gallery' },
   openGraph: {
     title: 'WISE Institute Gallery',
-    description: 'Photos and videos from our implant dentistry training programs and live surgery sessions.',
-    url: `${baseUrl}/gallery`,
+    description,
+    url: '/gallery',
+    images: ['/gallery/wise2.webp'],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'WISE Institute Gallery',
-    description: 'Photos and videos from our implant dentistry training programs.',
+    description,
+    images: ['/gallery/wise2.webp'],
   },
 };
 
@@ -22,30 +28,16 @@ export default function GalleryLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const breadcrumb = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: `${baseUrl}/`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Gallery',
-        item: `${baseUrl}/gallery`,
-      },
-    ],
-  };
+  const breadcrumb = breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Gallery', path: '/gallery' },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumb) }}
       />
       {children}
     </>

@@ -28,6 +28,7 @@ function NewsSectionWithCMS({ isAdmin, onEditNews }: { isAdmin: boolean; onEditN
           // 최대 4개만 표시
           const items = data.slice(0, 4).map((item: NewsItem) => ({
             ...item,
+            href: item.href && item.href !== '/news' ? item.href : `/news/${item.id}`,
             onEdit: isAdmin ? () => onEditNews(item) : undefined,
           }));
           setNewsItems(items);
@@ -553,24 +554,6 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* Breadcrumbs for SEO (Home) */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              {
-                '@type': 'ListItem',
-                position: 1,
-                name: 'Home',
-                item: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://wiseinstitute.com'}/`,
-              },
-            ],
-          }),
-        }}
-      />
       {/* Hero Section - 70% height */}
       <section className="relative pt-16 lg:pt-20 bg-white overflow-visible">
         {/* White left margin (10%) - Hidden on mobile */}
@@ -665,9 +648,15 @@ export default function HomePage() {
                       )}
                       
                       {/* Main Title */}
-                      <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight text-white">
-                        {slide.title}
-                      </h1>
+                      {index === 0 ? (
+                        <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight text-white">
+                          {slide.title}
+                        </h1>
+                      ) : (
+                        <h2 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight text-white">
+                          {slide.title}
+                        </h2>
+                      )}
                       
                       {/* Description */}
                       {slide.description && (

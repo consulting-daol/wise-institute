@@ -1,25 +1,26 @@
 import type { Metadata } from 'next';
+import { breadcrumbJsonLd, jsonLdString } from '@/lib/seo';
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://wiseinstitute.com';
+const title = 'Contact Us';
+const description =
+  'Contact WISE Institute about implant residency programs, registration and live surgery training for general dentists in Vancouver, BC.';
 
 export const metadata: Metadata = {
-  title: 'Contact Us',
-  description: 'Get in touch with WISE Institute. Contact us for program inquiries, registration details, or questions about our implant dentistry training programs.',
-  keywords: [
-    'contact WISE Institute',
-    'dental education inquiry',
-    'implant course contact',
-    'WISE Institute email',
-  ],
+  title,
+  description,
+  keywords: ["contact WISE Institute", "dental education inquiry", "implant course contact", "WISE Institute email"],
+  alternates: { canonical: '/contact' },
   openGraph: {
     title: 'Contact WISE Institute',
-    description: 'Get in touch with WISE Institute for program inquiries and registration details.',
-    url: `${baseUrl}/contact`,
+    description,
+    url: '/contact',
+    images: ['/gallery/wise.webp'],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'Contact WISE Institute',
-    description: 'Get in touch with WISE Institute for program inquiries.',
+    description,
+    images: ['/gallery/wise.webp'],
   },
 };
 
@@ -80,34 +81,20 @@ export default function ContactLayout({
     ],
   };
 
-  const breadcrumb = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: `${baseUrl}/`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Contact',
-        item: `${baseUrl}/contact`,
-      },
-    ],
-  };
+  const breadcrumb = breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path: '/contact' },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(faqSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumb) }}
       />
       {children}
     </>

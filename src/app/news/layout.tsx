@@ -1,53 +1,27 @@
 import type { Metadata } from 'next';
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://wiseinstitute.com';
+const title = 'News & Updates';
+const description =
+  'Latest news, program announcements and event highlights from WISE Institute, Vancouver’s hands-on implant dentistry education centre.';
 
 export const metadata: Metadata = {
-  title: 'News & Updates',
-  description: 'Stay updated with the latest news, announcements, and highlights from WISE Institute. Program updates, event highlights, and institute news.',
+  title,
+  description,
+  alternates: { canonical: '/news' },
   openGraph: {
     title: 'WISE Institute News & Updates',
-    description: 'Latest news, announcements, and highlights from WISE Institute.',
-    url: `${baseUrl}/news`,
+    description,
+    url: '/news',
+    images: ['/gallery/wise3.webp'],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'WISE Institute News & Updates',
-    description: 'Latest news and announcements from WISE Institute.',
+    description,
+    images: ['/gallery/wise3.webp'],
   },
 };
 
-export default function NewsLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const breadcrumb = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: `${baseUrl}/`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'News',
-        item: `${baseUrl}/news`,
-      },
-    ],
-  };
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
-      />
-      {children}
-    </>
-  );
+export default function NewsLayout({ children }: { children: React.ReactNode }) {
+  return children;
 }

@@ -1,26 +1,27 @@
 import type { Metadata } from 'next';
+import { breadcrumbJsonLd, jsonLdString } from '@/lib/seo';
+import StructuredData from '@/components/StructuredData';
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://wiseinstitute.com';
+const title = 'Schedule & Registration';
+const description =
+  'Upcoming WISE Institute implant course dates in Vancouver, BC, with fees and registration. Spring 2027 residency begins April 17, 2027. Limited seats.';
 
 export const metadata: Metadata = {
-  title: 'Schedule & Registration',
-  description: 'View upcoming WISE Institute program dates and register your interest. Spring 2026 cohort starting April 11, 2026. Limited seats available.',
-  keywords: [
-    'implant dentistry schedule',
-    'dental program dates',
-    'register for implant course',
-    'WISE Institute registration',
-    'dental CE course schedule',
-  ],
+  title,
+  description,
+  keywords: ["implant dentistry schedule", "dental program dates", "register for implant course", "WISE Institute registration", "dental CE course schedule"],
+  alternates: { canonical: '/schedule' },
   openGraph: {
     title: 'WISE Institute Schedule & Registration',
-    description: 'View upcoming program dates and register your interest. Spring 2026 cohort starting April 11, 2026.',
-    url: `${baseUrl}/schedule`,
+    description,
+    url: '/schedule',
+    images: ['/gallery/wise.webp'],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'WISE Institute Schedule & Registration',
-    description: 'View upcoming program dates and register your interest.',
+    description,
+    images: ['/gallery/wise.webp'],
   },
 };
 
@@ -29,31 +30,18 @@ export default function ScheduleLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const breadcrumb = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: `${baseUrl}/`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Schedule',
-        item: `${baseUrl}/schedule`,
-      },
-    ],
-  };
+  const breadcrumb = breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Schedule', path: '/schedule' },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumb) }}
       />
+      <StructuredData includePrograms />
       {children}
     </>
   );

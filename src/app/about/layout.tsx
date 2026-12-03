@@ -1,20 +1,25 @@
 import type { Metadata } from 'next';
+import { breadcrumbJsonLd, jsonLdString } from '@/lib/seo';
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://wiseinstitute.com';
+const title = 'About Us';
+const description =
+  'WISE Institute trains general dentists in implant surgery through hands-on workshops, live surgery and mentorship in Vancouver, BC. Learn about our mission.';
 
 export const metadata: Metadata = {
-  title: 'About Us',
-  description: 'Learn about WISE Institute, our mission to provide hands-on implant dentistry education, and our commitment to training general dentists in surgical excellence.',
+  title,
+  description,
+  alternates: { canonical: '/about' },
   openGraph: {
     title: 'About WISE Institute',
-    description: 'Learn about WISE Institute and our mission to provide hands-on implant dentistry education.',
-    url: `${baseUrl}/about`,
+    description,
+    url: '/about',
     images: ['/gallery/about1.webp'],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'About WISE Institute',
-    description: 'Learn about WISE Institute and our mission to provide hands-on implant dentistry education.',
+    description,
+    images: ['/gallery/about1.webp'],
   },
 };
 
@@ -23,30 +28,16 @@ export default function AboutLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const breadcrumb = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: `${baseUrl}/`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'About',
-        item: `${baseUrl}/about`,
-      },
-    ],
-  };
+  const breadcrumb = breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about' },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumb) }}
       />
       {children}
     </>
