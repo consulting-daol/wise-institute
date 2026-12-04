@@ -2,7 +2,7 @@
 
 import { ArrowRight, Users, Calendar, Award, ChevronLeft, ChevronRight, Clock, Volume2, VolumeX } from 'lucide-react'
 import Link from 'next/link'
-import Script from 'next/script'
+import ElfsightInstagram from '@/components/ElfsightInstagram'
 import Logo from '@/components/Logo'
 import { useState, useEffect, useRef, type TouchEvent, type MouseEvent } from 'react'
 import Image from 'next/image'
@@ -12,7 +12,7 @@ import StatsSection from '@/components/StatsSection'
 import FeatureLinksSection from '@/components/FeatureLinksSection'
 import ProgramInfoSection from '@/components/ProgramInfoSection'
 import NewsSection from '@/components/NewsSection'
-import { NewsItem } from '@/lib/news'
+import type { NewsItem } from '@/lib/news'
 import { checkAdminSession } from '@/lib/admin'
 
 function NewsSectionWithCMS({ isAdmin, onEditNews }: { isAdmin: boolean; onEditNews: (newsItem: NewsItem) => void }) {
@@ -208,6 +208,7 @@ export default function HomePage() {
   const [campaignItems, setCampaignItems] = useState(defaultCampaignItems)
   const [isAdmin, setIsAdmin] = useState(false)
   const [isDesktop, setIsDesktop] = useState(false)
+  const [viewportReady, setViewportReady] = useState(false)
   
   // Additional image states with fallback
   const [statsImage, setStatsImage] = useState('/gallery/wise3.webp')
@@ -545,6 +546,7 @@ export default function HomePage() {
     const updateViewport = () => {
       if (typeof window !== 'undefined') {
         setIsDesktop(window.innerWidth >= 1024)
+        setViewportReady(true)
       }
     }
     updateViewport()
@@ -584,6 +586,7 @@ export default function HomePage() {
               return (
               <div
                 key={index}
+                aria-hidden={index !== currentSlide}
                 className={`absolute inset-0 transition-opacity duration-1500 ${
                   index === currentSlide 
                     ? 'opacity-100 z-[20]' 
@@ -595,13 +598,27 @@ export default function HomePage() {
                   <div className="absolute inset-0 overflow-hidden bg-white group/image">
                     {/* Show video for first slide on both mobile and desktop, otherwise show image */}
                     {index === 0 ? (
+                      <>
+                      {/* Poster shown instantly from the server HTML (correct size per viewport) */}
+                      <picture>
+                        <source media="(min-width: 1024px)" srcSet="/gallery/hero-desktop-poster.webp" />
+                        <img
+                          src="/gallery/hero-mobile-poster.webp"
+                          alt=""
+                          fetchPriority="high"
+                          decoding="async"
+                          className="absolute inset-0 w-full h-full object-cover"
+                          style={{ objectPosition: 'center top' }}
+                        />
+                      </picture>
                       <video
                         ref={videoRef}
-                        src={isDesktop ? "/gallery/wise-institute.mp4" : "/gallery/wise_video.mp4"}
+                        src={viewportReady ? (isDesktop ? "/gallery/hero-desktop.mp4" : "/gallery/hero-mobile.mp4") : undefined}
+                        aria-label="WISE Institute implant training highlights"
                         autoPlay
                         muted={isMuted}
                         playsInline
-                        className="object-cover w-full h-full"
+                        className="relative object-cover w-full h-full"
                         style={{ 
                           objectFit: 'cover', 
                           objectPosition: 'center top' 
@@ -613,6 +630,7 @@ export default function HomePage() {
                           }
                         }}
                       />
+                      </>
                     ) : (
                       <Image
                         src={slideImageSrc}
@@ -635,7 +653,6 @@ export default function HomePage() {
                 {/* Slide Content - above image */}
                 <div
                   className="relative z-[60] container-custom h-full flex items-center pointer-events-none pb-20 sm:pb-0"
-                  data-aos="fade-up"
                 >
                   <div className="w-full max-w-3xl">
                     {/* Text shadow for readability on light images */}
@@ -667,12 +684,14 @@ export default function HomePage() {
                       
                       {/* CTA Button */}
                       {slide.ctaText && (
-                        <div className="pt-2 sm:pt-4 pointer-events-auto">
+                        <div className={`pt-2 sm:pt-4 ${index === currentSlide ? 'pointer-events-auto' : 'pointer-events-none'}`}>
                           <Link 
                             href={slide.ctaLink || '#'}
+                            tabIndex={index === currentSlide ? undefined : -1}
                             className="inline-flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white px-4 sm:px-8 py-2 sm:py-4 font-semibold shadow-medium hover:shadow-large hover:scale-105 transition-all duration-300 text-sm sm:text-base"
                           >
                             {slide.ctaText}
+                            <span className="sr-only"> – {slide.title}</span>
                           </Link>
                         </div>
                       )}
@@ -684,7 +703,7 @@ export default function HomePage() {
           </div>
 
           {/* Bottom Navigation Bar - above image */}
-          <div className="absolute bottom-0 left-0 right-0 w-full lg:w-[90%] lg:ml-[10%] z-[60]" data-aos="fade-up">
+          <div className="absolute bottom-0 left-0 right-0 w-full lg:w-[90%] lg:ml-[10%] z-[60]">
             {/* Bottom Navigation Bar */}
             <div className="relative bg-transparent text-white pointer-events-auto">
               <div className="container-custom pb-2 sm:pb-4 lg:pb-5">
@@ -696,7 +715,8 @@ export default function HomePage() {
                       <button
                         key={index}
                         onClick={() => handleSlideClick(index)}
-                        className={`flex items-center gap-1 sm:gap-1.5 lg:gap-3 transition-all duration-300 cursor-pointer flex-shrink-0 ${
+                        aria-current={index === currentSlide ? 'true' : undefined}
+                        className={`flex items-center gap-1 sm:gap-1.5 lg:gap-3 min-h-6 min-w-6 py-0.5 transition-all duration-300 cursor-pointer flex-shrink-0 ${
                           index === currentSlide
                             ? 'text-white'
                             : 'text-white/70 hover:text-white'
@@ -728,7 +748,7 @@ export default function HomePage() {
                     {/* Pause/Play Button */}
                     <button
                       onClick={togglePause}
-                      className="text-white hover:text-white/80 transition-colors"
+                      className="inline-flex items-center justify-center min-w-6 min-h-6 text-white hover:text-white/80 transition-colors"
                       aria-label={isPaused ? 'Play' : 'Pause'}
                     >
                       {isPaused ? (
@@ -746,7 +766,7 @@ export default function HomePage() {
                     {currentSlide === 0 && (
                       <button
                         onClick={toggleMute}
-                        className="text-white hover:text-white/80 transition-colors"
+                        className="inline-flex items-center justify-center min-w-6 min-h-6 text-white hover:text-white/80 transition-colors"
                         aria-label={isMuted ? 'Unmute' : 'Mute'}
                       >
                         {isMuted ? (
@@ -844,7 +864,7 @@ export default function HomePage() {
                           fill
                           className="object-cover"
                           priority={index === 0}
-                          sizes="(max-width: 768px) 100vw, 50vw"
+                          sizes="(max-width: 768px) 100vw, 45vw"
                         />
                       </div>
                     ))}
@@ -879,7 +899,7 @@ export default function HomePage() {
                       alt={campaignItems[(campaignIndex + 1) % campaignItems.length]?.title || 'Campaign'} 
                       fill 
                       className="object-cover" 
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      sizes="(max-width: 768px) 100vw, 45vw"
                     />
                   </div>
                 </div>
@@ -920,6 +940,7 @@ export default function HomePage() {
                       className="inline-flex items-center gap-2 text-secondary-900 font-bold hover:text-primary-700 transition-colors"
                     >
                       {campaignItems[campaignIndex]?.ctaText || 'APPLY NOW'}
+                      <span className="sr-only"> – {campaignItems[campaignIndex]?.title || 'Implant Residency Campaign'}</span>
                       <span className="w-2 h-2 rounded-full bg-primary-500" />
                     </Link>
                   </div>
@@ -1042,15 +1063,9 @@ export default function HomePage() {
       {/* Instagram Feed */}
       <section className="section-padding bg-white">
         <div className="container-custom">
-          <div className="elfsight-app-2e86006e-ae57-4f36-a3a5-1d7a2a0b162f" data-elfsight-app-lazy></div>
+          <ElfsightInstagram />
         </div>
       </section>
-
-      {/* Elfsight Script */}
-      <Script
-        src="https://elfsightcdn.com/platform.js"
-        strategy="lazyOnload"
-      />
 
       {/* Simple image-only popup with "close today" option */}
       {isWelcomePopupOpen && (

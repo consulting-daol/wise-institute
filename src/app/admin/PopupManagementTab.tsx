@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { ImagePlus } from "lucide-react";
-import { MediaItem } from "@/lib/contentful";
+import type { MediaItem } from "@/lib/contentful";
 
 type PopupSettingsResponse = {
   settings: {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MediaItem } from "@/lib/contentful";
+import type { MediaItem } from "@/lib/contentful";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {

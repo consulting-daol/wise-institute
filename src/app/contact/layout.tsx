@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import ReCaptchaProvider from '@/components/ReCaptchaProvider';
 import { breadcrumbJsonLd, jsonLdString } from '@/lib/seo';
 
 const title = 'Contact Us';
@@ -96,7 +97,7 @@ export default function ContactLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumb) }}
       />
-      {children}
+      <ReCaptchaProvider>{children}</ReCaptchaProvider>
     </>
   );
 }

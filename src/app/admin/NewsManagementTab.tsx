@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { NewsItem } from "@/lib/news";
+import type { NewsItem } from "@/lib/news";
 import Image from "next/image";
 import {
   DndContext,

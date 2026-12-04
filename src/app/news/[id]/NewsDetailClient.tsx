@@ -6,7 +6,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Home, ChevronLeft, ChevronUp, Edit2 } from 'lucide-react'
 import PageHero from '@/components/PageHero'
-import { NewsItem } from '@/lib/news'
+import type { NewsItem } from '@/lib/news'
 import { checkAdminSession } from '@/lib/admin'
 import NewsEditModal from '@/components/NewsEditModal'
 

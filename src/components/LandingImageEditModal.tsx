@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
-import { MediaItem } from '@/lib/contentful';
+import type { MediaItem } from '@/lib/contentful';
 
 type LandingImageEditModalProps = {
   isOpen: boolean;

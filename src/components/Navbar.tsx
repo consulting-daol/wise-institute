@@ -197,7 +197,7 @@ export default function Navbar() {
           {/* CTA Button - Full Height, Extends to Right Edge - Hidden on mobile */}
           <Link
             href="/schedule"
-            className="donate-link hidden lg:flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-6 lg:px-8 font-semibold transition-colors text-sm lg:text-base self-stretch"
+            className="donate-link hidden lg:flex items-center justify-center gap-2 bg-primary-700 hover:bg-primary-800 text-white px-6 lg:px-8 font-semibold transition-colors text-sm lg:text-base self-stretch"
           >
             <span>View Schedule</span>
             <ArrowRight className="w-4 h-4" />

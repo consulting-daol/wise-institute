@@ -2,7 +2,6 @@ import '@/styles/globals.css'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import AOSProvider from '@/components/AOSProvider'
-import ReCaptchaProvider from '@/components/ReCaptchaProvider'
 import StructuredData from '@/components/StructuredData'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
 import GoogleTagManager from '@/components/GoogleTagManager'
@@ -94,6 +93,8 @@ export default function RootLayout({
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
         <meta name="format-detection" content="telephone=no" />
+        <link rel="preload" href="/fonts/helveticanowtext-bold-demo.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/helveticanowtext-black-demo.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
         <link rel="icon" href="/favicon.png" type="image/png" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary" />
         <link rel="apple-touch-icon" href="/favicon.png" />
@@ -102,7 +103,6 @@ export default function RootLayout({
       <body className="font-pretendard w-full overflow-x-hidden">
         <GoogleTagManager />
         <GoogleAnalytics />
-        <ReCaptchaProvider>
           <AOSProvider>
             <Navbar />
             <main id="main-content" className="w-full overflow-visible">
@@ -110,7 +110,6 @@ export default function RootLayout({
             </main>
             <Footer />
           </AOSProvider>
-        </ReCaptchaProvider>
       </body>
     </html>
   )

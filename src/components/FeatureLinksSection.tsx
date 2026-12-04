@@ -55,7 +55,7 @@ export default function FeatureLinksSection({
                         {card.imageType === 'video' ? (
                           <video src={card.imageSrc} autoPlay loop muted playsInline className="w-full h-full object-cover group-hover:opacity-90 transition-opacity duration-300" />
                         ) : (
-                        <Image src={card.imageSrc} alt={card.title} fill className="object-cover group-hover:opacity-90 transition-opacity duration-300" />
+                        <Image src={card.imageSrc} alt={card.title} fill sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 25vw" className="object-cover group-hover:opacity-90 transition-opacity duration-300" />
                         )}
                       </div>
                     </div>

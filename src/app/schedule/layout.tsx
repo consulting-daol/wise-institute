@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import ReCaptchaProvider from '@/components/ReCaptchaProvider';
 import { breadcrumbJsonLd, jsonLdString } from '@/lib/seo';
 import StructuredData from '@/components/StructuredData';
 
@@ -42,7 +43,7 @@ export default function ScheduleLayout({
         dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumb) }}
       />
       <StructuredData includePrograms />
-      {children}
+      <ReCaptchaProvider>{children}</ReCaptchaProvider>
     </>
   );
 }

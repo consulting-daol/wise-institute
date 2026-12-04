@@ -54,5 +54,11 @@
     "@types/nodemailer": "^6.4.14",
     "dotenv": "^17.2.3",
     "tsx": "^4.21.0"
-  }
+  },
+  "browserslist": [
+    "chrome 111",
+    "edge 111",
+    "firefox 111",
+    "safari 16.4"
+  ]
 }

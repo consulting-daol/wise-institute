@@ -8,7 +8,7 @@ import {
   DEFAULT_PROGRAMS,
   isHiossenRepProgram,
   type Program,
-} from '@/lib/programs';
+} from '@/lib/programsData';
 import { isSessionCompleted } from '@/lib/sessionDates';
 
 const FOUNDATIONS_CARD_DETAILS: Record<

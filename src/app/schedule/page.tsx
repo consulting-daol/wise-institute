@@ -6,7 +6,7 @@ import PageHero from '../../components/PageHero'
 import CallToActionBanner from '@/components/CallToActionBanner'
 import SquarePaymentButton from '@/components/SquarePaymentButton'
 import { useReCaptchaToken } from '@/hooks/useReCaptchaToken'
-import { Program, DEFAULT_PROGRAMS, isHiossenRepProgram } from '@/lib/programs'
+import { Program, DEFAULT_PROGRAMS, isHiossenRepProgram } from '@/lib/programsData'
 import RegistrationPaymentPrompt from '@/components/RegistrationPaymentPrompt'
 import {
   getResidencyPaymentOptions,

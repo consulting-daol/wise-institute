@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { Search, Home, ChevronUp, Plus, Edit2 } from 'lucide-react'
 import PageHero from '../../components/PageHero'
-import { NewsItem } from '@/lib/news'
+import type { NewsItem } from '@/lib/news'
 import { checkAdminSession } from '@/lib/admin'
 import NewsEditModal from '@/components/NewsEditModal'
 

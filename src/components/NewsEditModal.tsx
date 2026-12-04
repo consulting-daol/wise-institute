@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import Image from 'next/image';
-import { NewsItem } from '@/lib/news';
+import type { NewsItem } from '@/lib/news';
 import imageCompression from 'browser-image-compression';
 
 type NewsEditModalProps = {

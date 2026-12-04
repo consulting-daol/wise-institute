@@ -142,9 +142,9 @@ export default function ProgramInfoSection({
                       <p className="text-xs sm:text-sm text-secondary-600 leading-relaxed mb-3 sm:mb-4 flex-1">
                         {block.description}
                       </p>
-                      <button className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary-600 flex items-center justify-center group-hover:bg-primary-700 transition-colors mt-auto">
+                      <span aria-hidden="true" className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary-600 flex items-center justify-center group-hover:bg-primary-700 transition-colors mt-auto">
                         <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
-                      </button>
+                      </span>
                     </Link>
                   ) : (
                     <div className="h-full flex flex-col">
@@ -154,9 +154,9 @@ export default function ProgramInfoSection({
                       <p className="text-xs sm:text-sm text-secondary-600 leading-relaxed mb-3 sm:mb-4 flex-1">
                         {block.description}
                       </p>
-                      <button className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary-600 flex items-center justify-center hover:bg-primary-700 transition-colors mt-auto">
+                      <span aria-hidden="true" className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary-600 flex items-center justify-center mt-auto">
                         <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
-                      </button>
+                      </span>
                     </div>
                   )}
                 </div>

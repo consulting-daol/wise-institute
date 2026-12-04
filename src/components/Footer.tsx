@@ -28,7 +28,7 @@ export default function Footer() {
               </div>
               <Link
                 href="/schedule#payments"
-                className="text-xs md:text-sm text-primary-600 hover:text-primary-700 font-medium transition-colors"
+                className="text-xs md:text-sm text-primary-700 hover:text-primary-800 font-medium transition-colors"
               >
                 Tuition &amp; Payments
               </Link>

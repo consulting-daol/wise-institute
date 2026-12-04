@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { Home, ChevronUp, X, ChevronLeft, ChevronRight, Search, Plus } from 'lucide-react'
 import PageHero from '@/components/PageHero'
 import VideoFirstFrameThumbnail from '@/components/VideoFirstFrameThumbnail'
-import { MediaItem } from '@/lib/contentful'
+import type { MediaItem } from '@/lib/contentful'
 import { checkAdminSession } from '@/lib/admin'
 
 type GalleryMedia = {

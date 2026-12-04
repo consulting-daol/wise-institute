@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Program, ProgramType, ProgramStatus, DEFAULT_PROGRAMS } from "@/lib/programs";
+import { Program, ProgramType, ProgramStatus, DEFAULT_PROGRAMS } from "@/lib/programsData";
 import { Plus, Pencil, Trash2, Eye, EyeOff, ChevronUp, ChevronDown, X } from "lucide-react";
 
 const PROGRAM_TYPES: ProgramType[] = ["Residency", "Study Club", "Event"];

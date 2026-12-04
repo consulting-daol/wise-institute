@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MediaItem } from "@/lib/contentful";
+import type { MediaItem } from "@/lib/contentful";
 import Image from "next/image";
 import { Plus, X, GripVertical } from "lucide-react";
 import {
